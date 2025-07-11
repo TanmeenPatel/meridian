@@ -1,10 +1,14 @@
 {
     "manifest_version": 3,
-    "name": "Timezone Test",
+    "name": "Timezone Converter",
     "version": "1.0",
     "action": {
         "default_popup": "popup.html",
         "default_icon": "public/icon.png"
     },
-    "permissions": ["storage"]
+    "permissions": ["scripting", "activeTab","storage"],
+    "background": {
+        "scripts": ["background.js"]
+    },
+    "host_permissions": ["<all_urls>"]
 }
