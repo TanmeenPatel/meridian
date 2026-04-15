@@ -5,7 +5,6 @@ const result = document.getElementById("result");
 
 // --- Autofill time input if user selected a time-like text ---
 document.addEventListener("DOMContentLoaded", async () => {
-    console.log("dhoom");
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
     chrome.runtime.sendMessage(
@@ -82,16 +81,17 @@ function parseTimeTo24Hour(t) {
 
 async function getTime(region) {
     try {
-        const response = await fetch(`https://worldtimeapi.org/api/timezone/${region}`);
+        const response = await fetch(`https://timeapi.io/api/v1/timezone/zone?timeZone=${region}`);
         const data = await response.json();
-        return data.datetime;
+        console.log(data);
+        return data.local_time;
     } catch (error) {
         console.error('Error fetching time:', error);
         return 'Error loading time';
     }
 }
 
-fetch(`https://worldtimeapi.org/api/timezone/`)
+fetch(`https://timeapi.io/api/v1/timezone/availabletimezones`)
     .then(response => response.json())
     .then(data => {
         data.forEach(element => {
