@@ -4,21 +4,24 @@
         <title>Test</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="popup.css">
     </head>
     <body>
         <form id="timeForm">
-            <label for="time">Choose a time:</label>
             <input
                 type="time"
                 id="time"
                 name="time"
             />
             <div id="options">
-                <label for="fromRegions">Convert from:</label>
+                <label for="fromRegions" id="fromLabel">from</label>
                 <select id="fromRegions">
                 </select>
-                <label for="toRegions">To:</label>
+                <br>
+                <label for="toRegions" id="toLabel">to</label>
                 <select id="toRegions">
                 </select>
             </div>
