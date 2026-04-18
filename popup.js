@@ -19,43 +19,57 @@ userTime.addEventListener("input", resetToInputMode);
 fromRegions.addEventListener("change", resetToInputMode);
 toRegions.addEventListener("change", resetToInputMode);
 
-// --- Autofill time input if user selected a time-like text ---
+function setCurrentTime() {
+    userTime.value = new Date().toLocaleTimeString('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    setCurrentTime();
+    try {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        chrome.runtime.sendMessage(
+            { type: "getSelection", tabId: tab.id },
+            (response) => {
+                const selection = response?.selection?.trim() || "";
+                const ampmMatch = selection.match(/\b\d{1,2}:[012345]{1}\d(?:\s?[APMapm]{2})\b/)
+                if (ampmMatch) {
+                    console.log("ampmMatch");
+                    const parsed = parseFullTimeTo24Hour(ampmMatch[0]);
+                    if (parsed) {
+                        userTime.value = parsed;
+                        return;
+                    }
+                } 
 
-    chrome.runtime.sendMessage(
-        { type: "getSelection", tabId: tab.id },
-        (response) => {
-            const selection = response.selection?.trim() || "";
-            if (!selection) return;
-
-            const ampmMatch = selection.match(/\b\d{1,2}:[012345]{1}\d(?:\s?[APMapm]{2})\b/)
-            if (ampmMatch) {
-                const parsed = parseFullTimeTo24Hour(ampmMatch[0]);
-                if (parsed) {
-                    userTime.value = parsed;
-                    return;
+                const plainMatch = selection.match(/\b[012]*\d:[012345]{1}\d\b/);
+                if (plainMatch) {
+                    console.log("plainMatch");
+                    const parsed = parseTimeTo24Hour(plainMatch[0]);
+                    if (parsed) {
+                        userTime.value = parsed;
+                        return;
+                    }
                 }
-            } 
 
-            const plainMatch = selection.match(/\b[012]*\d:[012345]{1}\d\b/);
-            if (plainMatch) {
-                const parsed = parseFullTimeTo24Hour(plainMatch[0]);
-                if (parsed) {
-                    userTime.value = parsed;
-                    return;
-                }
+                setCurrentTime();
             }
-        }
-    );
+        );
+    }
+    catch (e) {
+    }
 });
 
 function parseFullTimeTo24Hour(t) {
     const match = t.trim().match(/(\d{1,2}:\d{2})\s*([APMapm]{2})/);
+    console.log(match);
 
-    let hour = parseInt(match[1]);
-    const minute = parseInt(match[2]);
-    const ampm = match[3].tolowercase();
+    let hour = parseInt(match[1].split(":")[0]);
+    const minute = parseInt(match[1].split(":")[1]);
+    const ampm = match[2].toLowerCase();
+    console.log(hour, minute, ampm);
     
     if (ampm === "am" && hour === 12) hour = 0;
     else if (ampm === "pm" && hour !== 12) hour += 12;
