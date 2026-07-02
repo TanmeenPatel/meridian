@@ -92,11 +92,26 @@ function parseTimeTo24Hour(t) {
 fetch("https://timeapi.io/api/v1/timezone/availabletimezones")
     .then(res => res.json())
     .then(data => {
+        // Parse and format timezones, putting city name first
+        const formattedZones = data.map(tz => {
+            const parts = tz.split('/');
+            const city = parts[parts.length - 1].replace(/_/g, ' ');
+            const region = parts.slice(0, -1).join('/');
+            return {
+                value: tz,
+                label: region ? `${city} (${region})` : city,
+                city: city.toLowerCase()
+            };
+        });
+
+        // Sort alphabetically by the city name
+        formattedZones.sort((a, b) => a.city.localeCompare(b.city));
+
         const fragment = document.createDocumentFragment();
-        data.forEach(tz => {
+        formattedZones.forEach(tzObj => {
             const option = document.createElement("option");
-            option.value = tz;
-            option.textContent = tz;
+            option.value = tzObj.value;
+            option.textContent = tzObj.label;
             fragment.appendChild(option);
         });
         fromRegions.appendChild(fragment.cloneNode(true));
