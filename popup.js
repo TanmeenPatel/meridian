@@ -1,24 +1,29 @@
+// Define constants from UI elements
 const userTime = document.getElementById("time");
 const fromRegions = document.getElementById("fromRegions");
 const toRegions = document.getElementById("toRegions");
 const result = document.getElementById("result");
 
+// Switches to result mode, showing the converted time
 function showResults(convertedTime) {
     document.getElementById("getTime").classList.add("hidden");
     result.classList.remove("hidden");
     result.innerText += convertedTime;
 }
 
+// Used to switch back to the input mode
 function resetToInputMode() {
     document.getElementById("getTime").classList.remove("hidden");
     result.classList.add("hidden");
     result.innerHTML = "";
 }
 
+// Add event listeners to time input, the from and to dropdowns
 userTime.addEventListener("input", resetToInputMode);
 fromRegions.addEventListener("change", resetToInputMode);
 toRegions.addEventListener("change", resetToInputMode);
 
+// Set the time input to current time
 function setCurrentTime() {
     userTime.value = new Date().toLocaleTimeString('en-GB', {
         hour: '2-digit',
@@ -83,21 +88,30 @@ function parseTimeTo24Hour(t) {
     return d.toTimeString().slice(0, 5);
 }
 
+// Load all the available timezones
 fetch("https://timeapi.io/api/v1/timezone/availabletimezones")
     .then(res => res.json())
     .then(data => {
-        const options = data.map(tz => `<option value="${tz}">${tz}</option>`).join("");
-        fromRegions.innerHTML = options;
-        toRegions.innerHTML = options;
+        const fragment = document.createDocumentFragment();
+        data.forEach(tz => {
+            const option = document.createElement("option");
+            option.value = tz;
+            option.textContent = tz;
+            fragment.appendChild(option);
+        });
+        fromRegions.appendChild(fragment.cloneNode(true));
+        toRegions.appendChild(fragment);
     })
-    .catch(err => console.error("Failed to load timezones:", err));
+    .catch(err => console.log("Failed to load timezones:", err));
 
+// Returns the time given a region
 async function getTime(region) {
     const response = await fetch(`https://timeapi.io/api/v1/timezone/zone?timeZone=${region}`);
     const data = await response.json();
     return data.local_time;
 }
 
+// Parse time into constant number
 function parseTime(time) {
     const match = time.match(/[+-]\d{2}:\d{2}$/);
     if (!match) return 0;
@@ -108,6 +122,7 @@ function parseTime(time) {
     return sign * (hour * 60 + minutes);
 }
 
+// Convert number-time into human readable number
 function timifyNumber(num) {
     const totalMinutes = ((num % 1440) + 1440) % 1440;
     if ((totalMinutes/60) > 12) {
@@ -116,6 +131,7 @@ function timifyNumber(num) {
     return `${Math.floor(totalMinutes/60).toString().padStart(2,"0")}:${(totalMinutes % 60).toString().padStart(2,"0")} AM`;
 }
 
+// Function to convert time from fromZone to toZone
 async function convertTime(fromZone, toZone) {
     const [fromTime, toTime] = await Promise.all([getTime(fromZone), getTime(toZone)]);
     const diff = parseTime(toTime) - parseTime(fromTime);
