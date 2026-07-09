@@ -28,6 +28,11 @@ select {
     width: 240px;
 }
 
+input[type="time"]::-webkit-calendar-picker-indicator {
+    background: none;
+    display:none;
+}
+
 #options {
     background: #3A3A3A;
     border: 2px solid #2D2D2D;
