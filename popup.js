@@ -3,6 +3,7 @@ const userTime = document.getElementById("time");
 const fromRegions = document.getElementById("fromRegions");
 const toRegions = document.getElementById("toRegions");
 const result = document.getElementById("result");
+const swapButton = document.getElementById("swapRegions");
 
 // Switches to result mode, showing the converted time
 function showResults(convertedTime) {
@@ -18,10 +19,19 @@ function resetToInputMode() {
     result.innerHTML = "";
 }
 
+// Swap values of the regions fields
+function swapRegions() {
+    let temp = fromRegions.value;
+    fromRegions.value = toRegions.value;
+    toRegions.value = temp;
+    resetToInputMode();
+}
+
 // Add event listeners to time input, the from and to dropdowns
 userTime.addEventListener("input", resetToInputMode);
 fromRegions.addEventListener("change", resetToInputMode);
 toRegions.addEventListener("change", resetToInputMode);
+swapButton.addEventListener("click", swapRegions)
 
 // Set the time input to current time
 function setCurrentTime() {

@@ -40,7 +40,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     margin-top: 12px;
     width: 240px;
     margin-left: 12px;
-    padding: 20px 15px;
+    padding: 16px 15px 24px 15px;
     height: 120px;
 }
 
@@ -74,9 +74,9 @@ label {
 
 #arrow {
     display: block;
-    margin-top: 15px;
-    height: 20px;
-    margin-left: 21px;
+    margin-top: 0px;
+    height: 16px;
+    margin-left: 2px;
 }
 
 #toLabel {
@@ -87,7 +87,7 @@ label {
     padding: 5px;
     font-size: 1em;
     display: inline-block;
-    margin-top: 16px;
+    margin-top: 11px;
     line-height: 25px;
 }
 
@@ -102,6 +102,26 @@ label {
     margin-left: 15px;
     width: 160px;
     font-family: 'League Spartan', sans-serif;
+}
+
+#swapRegions {
+    background-color: #4B4B4B;
+    border: 2px solid #2D2D2D;
+    border-radius: 12px;
+    color: white;
+    font-size: 1em;
+    margin-top: 11px;
+    width: 36px;
+    height: 36px;
+    margin-left: 12px;
+    display: block;
+}
+#swapRegions:hover {
+    background-color: #464646;
+}
+
+#swapRegions:active {
+    background-color: #424242;
 }
 
 #getTime {

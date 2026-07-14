@@ -12,6 +12,8 @@ A browser extension that converts times between any two timezones. Highlight a t
 ## Installation
 ### Firefox (from Firefox Add-ons)
 Install the add-on from https://addons.mozilla.org/en-US/firefox/addon/_meridian/
+### Chromium-based Browsers (from Chrome Web Store)
+Application currently being processed...
 
 ### Load manually in Firefox (for development)
  
@@ -35,5 +37,6 @@ Install the add-on from https://addons.mozilla.org/en-US/firefox/addon/_meridian
 ## Roadmap
 - [x] Pre-fill selected times
 - [x] Conversion between IANA timezones
-- [ ] Add button to swap timezone inputs
+- [x] Add button to swap timezone inputs
+- [ ] Updated branding 
 - [ ] Remove repeated/minor/irrelevant timezones
