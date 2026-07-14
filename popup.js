@@ -150,7 +150,9 @@ function parseTime(time) {
 // Convert number-time into human readable number
 function timifyNumber(num) {
     const totalMinutes = ((num % 1440) + 1440) % 1440;
-    if ((totalMinutes/60) > 12) {
+    if (Math.floor(totalMinutes/60) == 12) {
+        return `12:${(totalMinutes % 60).toString().padStart(2,"0")} PM`;
+    } else if ((totalMinutes/60) > 12) {
         return `${(Math.floor(totalMinutes/60)-12).toString().padStart(2,"0")}:${(totalMinutes % 60).toString().padStart(2,"0")} PM`;
     }
     return `${Math.floor(totalMinutes/60).toString().padStart(2,"0")}:${(totalMinutes % 60).toString().padStart(2,"0")} AM`;
