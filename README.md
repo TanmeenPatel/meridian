@@ -1,5 +1,5 @@
 # Meridian
-
+![Meridian - Long banner](public/long_banner.png)
 A browser extension that converts times between any two timezones. Highlight a time on any webpage and it will be automatically detected — just pick your timezones and convert.
 
 ## Features
@@ -7,7 +7,7 @@ A browser extension that converts times between any two timezones. Highlight a t
 - Clean, minimal UI
 - Auto-detect times from selected text — highlight a time on any webpage (e.g. 3:30 PM, 14:00) before opening the extension and it will be pre-filled automatically
 - Supports 12-hour and 24-hour formats — handles both AM/PM and military time input
-- 600+ timezones — full list sourced live from timeapi.io, covering every IANA timezone
+- 600 timezones — full list sourced live from timeapi.io, covering every IANA timezone
 
 ## Installation
 ### Firefox (from Firefox Add-ons)
@@ -38,5 +38,5 @@ Application currently being processed...
 - [x] Pre-fill selected times
 - [x] Conversion between IANA timezones
 - [x] Add button to swap timezone inputs
-- [ ] Updated branding 
+- [x] Updated branding 
 - [ ] Remove repeated/minor/irrelevant timezones
