@@ -34,9 +34,11 @@ Application currently being processed...
 6. Click **convert!**
 7. The converted time will be displayed below the button
 
-## Roadmap
-- [x] Pre-fill selected times
-- [x] Conversion between IANA timezones
-- [x] Add button to swap timezone inputs
-- [x] Updated branding 
-- [ ] Remove repeated/minor/irrelevant timezones
+## Roadmap and Bug Fixes Planned
+- [x] Feature: Pre-fill selected times
+- [x] Feature: Conversion between IANA timezones
+- [x] Feature: Add button to swap timezone inputs
+- [x] Design: Updated branding 
+- [ ] Fix: Remove repeated/minor/irrelevant timezones
+- [ ] Fix: Sizing on Chromium browsers
+- [ ] Fix: Multiple clicks resulting in multiple results
