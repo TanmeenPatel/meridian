@@ -13,24 +13,46 @@ select {
     width: 100px;
 }
 
+#timeWrapper {
+    background: #3A3A3A;
+    border: 2px solid #2D2D2D;
+    border-radius: 12px;
+    margin-left: 12px;
+    margin-top: 12px;
+    width: 274px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#timeWrapper:focus-within {
+    border-color: #B79BDB;
+}
+
 #time {
     font-family: 'League Spartan', sans-serif;
     font-size: 2.6em;
     font-weight: bold;
     text-align: center;
     color: white;
-    background: #3A3A3A;
-    border: 2px solid #2D2D2D;
-    border-radius: 12px;
+    background: transparent;
+    border: none;
+    outline: none;
     padding: 15px;
-    margin-left: 12px;
-    margin-top: 12px;
-    width: 240px;
+    width: 100%;
+    box-sizing: border-box;
+    display: block;
 }
 
 input[type="time"]::-webkit-calendar-picker-indicator {
     background: none;
-    display:none;
+    display: none;
+}
+
+@supports (-moz-appearance: none) {
+    #time {
+        width: calc(100% + 40px);
+        padding: 15px 0 15px 3px;
+    }
 }
 
 #options {
