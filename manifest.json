@@ -19,5 +19,5 @@
     "background": {
         "scripts": ["background.js"]
     },
-    "host_permissions": ["<all_urls>"]
+    "host_permissions": ["https://timeapi.io/*"]
 }
